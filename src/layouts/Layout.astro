@@ -1,0 +1,47 @@
+---
+import "@/styles/global.css";
+
+import BaseHead from "@/components/baseHead.astro";
+import HeaderNav from "@/components/headerNav.astro";
+import BackgroundFX from "../components/BackgroundFX.astro";
+import Footer from "@/components/footer.astro";
+import ScrollToHome from "@/components/scrollToHome.astro";
+
+const { title, desc } = Astro.props;
+---
+
+<html lang="es" class="scroll-smooth">
+  <head>
+    <BaseHead title={title} desc={desc} />
+  </head>
+  
+  <body class="bg-bg-950 text-text antialiased overflow-x-hidden" >
+    <BackgroundFX />
+    
+    <HeaderNav />
+    <main id="main-content" class= "min-h-screen space-y-12">
+      <slot />
+    </main>
+    <Footer />
+    <ScrollToHome />
+  </body>
+</html>
+
+<script is:inline>
+  (() => {
+    const els = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            io.unobserve(e.target); // ← solo anima una vez (más pro)
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+
+    els.forEach(el => io.observe(el));
+  })();
+</script>

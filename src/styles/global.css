@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-950: #06070B;
+  --color-bg-900: #0B0E16;
+  --color-card: #0F1422;
+  --color-border: rgb(255 255 255 / 0.08);
+  --color-text: #E7EAF3;
+  --color-muted: #A9B0C3;
+  --color-brand: #223b6d;
+  --color-brand-strong: #355AA6;
+  --color-thorn: #2A2F3A;
+
+  --color-success-100: #10261D;
+  --color-success-500: #2FA36B;
+  --color-success-600: #24865A;
+
+  --color-error-100: #2A1414;
+  --color-error-500: #C04A4A;
+  --color-error-600: #9F3B3B;
+}
+
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+
+@keyframes glow-breathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: .18; }
+  50% { transform: translate(-50%, -50%) scale(1.06); opacity: .26; }
+}
+
+.glow-breathe {
+  animation: glow-breathe 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-breathe { animation: none !important; }
+}
+
+
+/* Intenta “oscurecer” el menú nativo */
+select option,
+select optgroup {
+  background-color: var(--color-bg-950);
+  color: var(--color-text);
+}
+
+/* Hover/selected (en algunos navegadores no aplica) */
+select option:checked {
+  background-color: var(--color-bg-900);
+  color: var(--color-text);
+}

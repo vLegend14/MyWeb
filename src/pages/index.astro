@@ -1,0 +1,32 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/hero.astro";
+import Services from "@/components/services.astro";
+import Process from "@/components/process.astro";
+import Projects from "@/components/projects.astro";
+import About from "@/components/about.astro";
+import FAQ from "@/components/FAQ.astro";
+import Contact from "@/components/contact.astro";
+
+import Separador from "@/components/ThornDivider.astro";
+
+const title = "vLegend";
+const desc = "";
+---
+
+<Layout title={title} desc={desc}>
+  <Hero />
+  <Separador class="my-10"/>
+  <Services />
+  <Separador class="my-10"/>
+  <Process />
+  <Separador class="my-10"/>
+  <Projects />
+  <Separador class="my-10"/>
+  <About />
+  <Separador class="my-10"/>
+  <FAQ />
+  <Separador class="my-10"/>
+  <Contact />
+  <Separador class="my-10"/>
+</Layout>

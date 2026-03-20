@@ -1,0 +1,139 @@
+---
+const links = [
+  { href: "#servicios", label: "Servicios" },
+  { href: "#proceso", label: "Proceso" },
+  { href: "#proyectos", label: "Proyectos" },
+  { href: "#sobre-mi", label: "Sobre mí" },
+  { href: "#faq", label: "FAQ" }
+];
+
+const brandName = "vLegend";
+const ctaHref = "#contacto";
+---
+
+<header class="sticky top-0 z-50">
+  <!-- backdrop -->
+  <div class="absolute inset-0 bg-bg-950 backdrop-blur-md border-b border-border"></div>
+
+  <nav class="relative mx-auto max-w-7xl px-6">
+    <div class="flex h-16 items-center justify-between">
+      <!-- BRAND -->
+      <a href="/" class="group inline-flex items-center gap-3">
+        <!-- Logo SIN caja -->
+        <img
+          src="/img/logo.png"
+          alt="vLegend logo"
+          class="h-9 w-9 object-contain"
+          loading="eager"
+        />
+
+        <!-- Brand text -->
+        <div class="leading-tight">
+          <div class="text-sm font-semibold tracking-tight text-text">
+            {brandName}
+          </div>
+          <div class="text-[11px] text-muted">
+            IT &middot; Seguridad &middot; Web
+          </div>
+        </div>
+      </a>
+
+      <!-- DESKTOP NAV -->
+      <div class="hidden md:flex items-center gap-1">
+        {links.map((l) => (
+          <a
+            href={l.href}
+            class="rounded-2xl px-4 py-2 text-sm text-muted
+                   hover:text-text hover:bg-white/5 transition"
+          >
+            {l.label}
+          </a>
+        ))}
+
+        <a
+          href={ctaHref}
+          class="ml-2 rounded-2xl bg-brand px-4 py-2.5
+                 text-sm font-semibold text-white
+                 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.95)]
+                 hover:bg-brand-strong transition"
+        >
+          Contacto
+        </a>
+      </div>
+
+      <!-- MOBILE BUTTON -->
+      <button
+        id="navToggle"
+        type="button"
+        class="md:hidden inline-flex items-center justify-center rounded-2xl
+               bg-card ring-1 ring-border
+               px-3 py-2 text-sm text-text
+               hover:bg-white/5 transition"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span class="text-muted">Menú</span>
+      </button>
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="md:hidden hidden pb-4">
+      <div
+        class="mt-3 rounded-3xl bg-card ring-1 ring-border
+               shadow-[0_40px_90px_-45px_rgba(0,0,0,0.95)]
+               overflow-hidden"
+      >
+        <div class="p-2">
+          {links.map((l) => (
+            <a
+              href={l.href}
+              class="block rounded-2xl px-4 py-3 text-sm
+                     text-muted hover:text-text hover:bg-white/5 transition"
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
+
+        <div class="px-4 pb-4">
+          <a
+            href={ctaHref}
+            class="block text-center rounded-2xl bg-brand px-4 py-3
+                   text-sm font-semibold text-white
+                   hover:bg-brand-strong transition"
+          >
+            Contacto
+          </a>
+
+          <p class="mt-3 text-xs text-muted">
+            Respuesta por agenda &middot; Soporte en Chile
+          </p>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- JS -->
+  <script is:inline>
+    const btn = document.getElementById("navToggle");
+    const menu = document.getElementById("mobileMenu");
+
+    if (btn && menu) {
+      btn.addEventListener("click", () => {
+        const open = !menu.classList.contains("hidden");
+        menu.classList.toggle("hidden");
+        btn.setAttribute("aria-expanded", String(!open));
+        btn.setAttribute("aria-label", !open ? "Cerrar menú" : "Abrir menú");
+      });
+
+      menu.addEventListener("click", (e) => {
+        if (e.target.closest("a")) {
+          menu.classList.add("hidden");
+          btn.setAttribute("aria-expanded", "false");
+          btn.setAttribute("aria-label", "Abrir menú");
+        }
+      });
+    }
+  </script>
+</header>

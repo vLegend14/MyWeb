@@ -1,0 +1,117 @@
+---
+// src/components/Process.astro
+// Sección "Proceso" con estética terminal, usando tus tokens @theme (Tailwind v4)
+
+const steps = [
+  {
+    cmd: "diagnostico",
+    title: "Diagnóstico",
+    desc: "Reviso tu caso y defino el alcance. Te digo qué conviene, qué no, y por qué.",
+  },
+  {
+    cmd: "plan",
+    title: "Plan y cotización",
+    desc: "Propuesta clara con pasos, tiempos y prioridades. Sin humo y sin sorpresas.",
+  },
+  {
+    cmd: "ejecucion",
+    title: "Ejecución + pruebas",
+    desc: "Trabajo, pruebo y valido. Si es web: rendimiento y responsive. Si es IT: estabilidad y limpieza.",
+  },
+  {
+    cmd: "entrega",
+    title: "Entrega + soporte",
+    desc: "Te dejo todo funcionando y documentado (lo necesario). Soporte post-entrega según acuerdo.",
+  },
+];
+
+const ctaHref = "#contacto";
+---
+
+<section id="proceso" class="reveal relative">
+  <div class="mx-auto max-w-7xl px-6 py-16 md:py-20">
+    <!-- Header -->
+    <div class="mx-auto max-w-3xl text-center">
+      <div
+        class="mx-auto inline-flex items-center gap-3 rounded-full bg-card/60 px-5 py-2
+               ring-1 ring-border backdrop-blur"
+      >
+        <span class="text-brand font-semibold">&gt;</span>
+        <span class="text-xs text-muted">process --run</span>
+      </div>
+
+      <h2 class="mt-6 text-3xl md:text-4xl font-semibold tracking-tight text-text">
+        Proceso
+      </h2>
+
+      <p class="mt-3 text-sm md:text-base text-muted leading-relaxed">
+        Trabajo con un flujo simple para que sepas exactamente qué está pasando en cada etapa.
+      </p>
+    </div>
+
+    <!-- Terminal block -->
+    <div
+      class="mx-auto mt-10 max-w-4xl rounded-3xl bg-card/55 ring-1 ring-border backdrop-blur overflow-hidden
+             shadow-[0_50px_130px_-90px_rgba(0,0,0,0.95)]"
+    >
+      <!-- top bar -->
+      <div class="flex items-center justify-between px-6 py-4 bg-bg-900/40">
+        <div class="flex items-center gap-2">
+          <span class="h-2.5 w-2.5 rounded-full bg-thorn/80"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-thorn/70"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-thorn/60"></span>
+        </div>
+        <span class="text-xs text-muted">vLegend@local:~</span>
+      </div>
+
+      <div class="px-6 py-6 md:px-10 md:py-8">
+        <ol class="space-y-6">
+          {steps.map((s, idx) => (
+            <li class="flex gap-4">
+              <div class="shrink-0 pt-1">
+                <div class="h-9 w-9 rounded-2xl bg-bg-900/60 ring-1 ring-border flex items-center justify-center">
+                  <span class="text-brand font-semibold text-sm">{idx + 1}</span>
+                </div>
+              </div>
+
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span class="text-brand font-semibold">&gt;</span>
+                  <span class="text-sm font-semibold text-text">{s.cmd}</span>
+                  <span class="text-xs text-muted">—</span>
+                  <span class="text-sm text-muted">{s.title}</span>
+                </div>
+
+                <p class="mt-2 text-sm md:text-base text-muted leading-relaxed">
+                  {s.desc}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={ctaHref}
+            class="rounded-2xl bg-brand px-6 py-3 text-sm font-semibold text-white
+                   shadow-[0_18px_60px_-35px_rgba(0,0,0,0.95)]
+                   hover:bg-brand-strong transition"
+          >
+            Cotizar
+          </a>
+
+          <a
+            href="#servicios"
+            class="rounded-2xl bg-transparent px-6 py-3 text-sm font-semibold text-text
+                   ring-1 ring-brand/50 hover:bg-white/5 hover:ring-brand transition"
+          >
+            Ver servicios
+          </a>
+        </div>
+      </div>
+
+      <!-- bottom accent -->
+      <div class="h-px w-full bg-thorn/60"></div>
+    </div>
+  </div>
+</section>

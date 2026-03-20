@@ -1,0 +1,141 @@
+---
+// src/components/About.astro
+// Sección "Sobre mí" minimal y pro, usando tus tokens @theme (Tailwind v4)
+
+const name = "vLegend";
+const headline = "IT · Seguridad · Soporte técnico";
+
+const bio =
+  "Trabajo con un flujo ordenado: diagnóstico, ejecución y entrega. Priorizo estabilidad, claridad y documentación básica del trabajo realizado.";
+
+const highlights = [
+  { k: "Enfoque", v: "Orden y claridad" },
+  { k: "Modalidad", v: "Por agenda" },
+  { k: "Entrega", v: "Documentación básica" },
+];
+
+const stack = [
+  "Windows",
+  "Linux",
+  "Diagnóstico y mantenimiento",
+  "Buenas prácticas de seguridad",
+  "Backups y configuración",
+  "Redes (base)",
+  "Astro",
+  "Tailwind",
+  "Automatización (scripts)",
+];
+
+const ctaHref = "#contacto";
+---
+
+<section id="sobre-mi" class="reveal relative">
+  <div class="mx-auto max-w-7xl px-6 py-16 md:py-20">
+    <!-- Header -->
+    <div class="mx-auto max-w-3xl text-center">
+      <div
+        class="mx-auto inline-flex items-center gap-3 rounded-full bg-card/60 px-5 py-2
+               ring-1 ring-border backdrop-blur"
+      >
+        <span class="text-brand font-semibold">&gt;</span>
+        <span class="text-xs text-muted">about --whoami</span>
+      </div>
+
+      <h2 class="mt-6 text-3xl md:text-4xl font-semibold tracking-tight text-text">
+        Sobre mí
+      </h2>
+      <p class="mt-3 text-sm md:text-base text-muted leading-relaxed">
+        {headline}
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <!-- Card principal -->
+      <div
+        class="rounded-3xl bg-card/55 ring-1 ring-border backdrop-blur overflow-hidden
+               shadow-[0_50px_130px_-90px_rgba(0,0,0,0.95)]"
+      >
+        <div class="p-6 md:p-8">
+          <div class="flex items-start gap-4">
+            <div class="shrink-0">
+              <div class="h-12 w-12 rounded-2xl bg-bg-900/60 ring-1 ring-border flex items-center justify-center">
+                <span class="text-brand font-semibold">&gt;&gt;_</span>
+              </div>
+            </div>
+
+            <div class="min-w-0">
+              <h3 class="text-lg md:text-xl font-semibold text-text">{name}</h3>
+              <p class="mt-1 text-sm text-muted">
+                {headline}
+              </p>
+            </div>
+          </div>
+
+          <p class="mt-5 text-sm md:text-base text-muted leading-relaxed">
+            {bio}
+          </p>
+
+          <div class="mt-6 grid gap-3 sm:grid-cols-3">
+            {highlights.map((h) => (
+              <div class="rounded-2xl bg-bg-900/60 ring-1 ring-border px-4 py-3">
+                <div class="text-xs text-muted">{h.k}</div>
+                <div class="mt-1 text-sm font-semibold text-text">{h.v}</div>
+              </div>
+            ))}
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={ctaHref}
+              class="rounded-2xl bg-brand px-6 py-3 text-sm font-semibold text-white
+                     shadow-[0_18px_60px_-35px_rgba(0,0,0,0.95)]
+                     hover:bg-brand-strong transition"
+            >
+              Contacto
+            </a>
+
+            <a
+              href="#proyectos"
+              class="rounded-2xl bg-transparent px-6 py-3 text-sm font-semibold text-text
+                     ring-1 ring-brand/50 hover:bg-white/5 hover:ring-brand transition"
+            >
+              Ver proyectos
+            </a>
+          </div>
+        </div>
+
+        <div class="h-px w-full bg-thorn/60"></div>
+      </div>
+
+      <!-- Stack / herramientas -->
+      <div class="rounded-3xl bg-card/40 ring-1 ring-border backdrop-blur overflow-hidden">
+        <div class="p-6 md:p-8">
+          <h3 class="text-lg font-semibold text-text">Stack / herramientas</h3>
+          <p class="mt-2 text-sm text-muted">
+            Tecnologías y áreas que uso según el tipo de trabajo.
+          </p>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            {stack.map((t) => (
+              <span
+                class="rounded-2xl bg-bg-900/60 px-3 py-2 text-xs text-muted ring-1 ring-border
+                       hover:text-text hover:bg-white/5 transition"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+
+          <div class="mt-8 rounded-3xl bg-bg-900/60 ring-1 ring-border p-5">
+            <div class="text-xs text-muted">Alcance</div>
+            <p class="mt-2 text-sm text-muted leading-relaxed">
+              El trabajo se define por alcance y agenda. Si es necesario, se propone un plan por etapas.
+            </p>
+          </div>
+        </div>
+
+        <div class="h-px w-full bg-thorn/60"></div>
+      </div>
+    </div>
+  </div>
+</section>

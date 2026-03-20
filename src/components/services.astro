@@ -1,0 +1,145 @@
+---
+// src/components/Services.astro
+// Servicios (enfoque principal: IT + Seguridad). Web queda como extra puntual.
+
+const services = [
+  {
+    title: "Soporte & Mantenimiento IT",
+    bullets: [
+      "Limpieza, optimización y puesta a punto (PC/Laptop)",
+      "Instalación de software, drivers y herramientas",
+      "Diagnóstico de fallas + recomendaciones claras",
+      "Respaldo y configuración básica (cuando aplica)",
+    ],
+    tag: "Presencial / remoto",
+  },
+  {
+    title: "Seguridad Básica (práctica)",
+    bullets: [
+      "Hardening inicial (Windows / Linux) según tu caso",
+      "Revisión rápida de cuentas, hábitos y configuraciones",
+      "Backups, MFA y prioridades para reducir riesgo",
+      "Checklist simple para uso personal o pymes",
+    ],
+    tag: "Enfoque realista",
+  },
+  {
+    title: "Asesoría Técnica",
+    bullets: [
+      "Te digo qué conviene hacer primero (y qué no)",
+      "Plan de acción simple y ordenado",
+      "Soporte por sesión / por proyecto",
+      "Documentación mínima para que no dependas de nadie",
+    ],
+    tag: "Directo al grano",
+  },
+  {
+    title: "Web (solo casos puntuales)",
+    bullets: [
+      "Landing informativa simple (sin promesas raras)",
+      "Diseño sobrio + responsive + rendimiento base",
+      "Deploy estático (GitHub Pages / Netlify, etc.)",
+      "Si el caso requiere algo más complejo, te lo digo",
+    ],
+    tag: "Disponibilidad limitada",
+  },
+];
+
+const ctaHref = "#contacto";
+---
+
+<section id="servicios" class="reveal relative">
+  <div class="mx-auto max-w-7xl px-6 py-16 md:py-20">
+    <!-- Header -->
+    <div class="mx-auto max-w-3xl text-center">
+      <div
+        class="mx-auto inline-flex items-center gap-3 rounded-full bg-card/60 px-5 py-2
+               ring-1 ring-border backdrop-blur"
+      >
+        <span class="text-brand font-semibold">&gt;</span>
+        <span class="text-xs text-muted">services --list</span>
+      </div>
+
+      <h2 class="mt-6 text-3xl md:text-4xl font-semibold tracking-tight text-text">
+        Servicios
+      </h2>
+
+      <p class="mt-3 text-sm md:text-base text-muted leading-relaxed">
+        Soporte IT y seguridad básica con un flujo ordenado: diagnóstico, ejecución limpia y entrega clara.
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {services.map((s) => (
+        <div
+          class="rounded-3xl bg-card/55 ring-1 ring-border backdrop-blur overflow-hidden
+                 shadow-[0_40px_120px_-80px_rgba(0,0,0,0.95)]
+                 hover:bg-card/65 transition"
+        >
+          <div class="p-6 md:p-7">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-3">
+                  <span class="text-brand font-semibold">&gt;</span>
+                  <h3 class="text-lg md:text-xl font-semibold text-text">
+                    {s.title}
+                  </h3>
+                </div>
+                <p class="mt-2 text-xs text-muted">
+                  {s.tag}
+                </p>
+              </div>
+
+              <span
+                class="shrink-0 rounded-2xl bg-bg-900/60 px-3 py-2 text-xs text-muted ring-1 ring-border"
+                aria-hidden="true"
+              >
+                scope
+              </span>
+            </div>
+
+            <ul class="mt-5 space-y-3">
+              {s.bullets.map((b) => (
+                <li class="flex items-start gap-3 text-sm text-muted">
+                  <span class="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-lg bg-bg-900/60 ring-1 ring-border">
+                    <span class="h-2 w-2 rounded-full bg-brand"></span>
+                  </span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={ctaHref}
+                class="rounded-2xl bg-brand px-5 py-3 text-sm font-semibold text-white
+                       shadow-[0_18px_60px_-35px_rgba(0,0,0,0.95)]
+                       hover:bg-brand-strong transition"
+              >
+                Cotizar
+              </a>
+
+              <a
+                href="#proceso"
+                class="rounded-2xl bg-transparent px-5 py-3 text-sm font-semibold text-text
+                       ring-1 ring-brand/50 hover:bg-white/5 hover:ring-brand transition"
+              >
+                Ver proceso
+              </a>
+            </div>
+          </div>
+
+          <div class="h-px w-full bg-thorn/60"></div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom note -->
+    <div class="mx-auto mt-10 max-w-3xl text-center">
+      <p class="text-xs text-muted">
+        Si tu caso requiere algo más avanzado, te lo digo de frente y te propongo alternativas.
+      </p>
+    </div>
+  </div>
+</section>

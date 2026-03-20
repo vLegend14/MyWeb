@@ -1,0 +1,90 @@
+---
+// src/components/Hero.astro
+
+import OrnamentRose from "./OrnamentRose.astro";
+
+const brand = "vLegend";
+const role = "IT \u00b7 Seguridad \u00b7 Soporte Tecnico";
+
+const ctaPrimary = { href: "#proyectos", label: "Ver proyectos" };
+const ctaSecondary = { href: "#contacto", label: "Cotizar" };
+---
+
+<section class="reveal relative">
+  <!-- <OrnamentRose position="tr" size="lg" opacity={0.08} /> -->
+  <div class="relative mx-auto max-w-7xl px-6 pt-12 pb-16 md:pt-16 md:pb-20">
+    <div class="mx-auto max-w-3xl text-center md:mt-[-1.5rem]">
+      <!-- Terminal chip -->
+      <div
+        class="mx-auto inline-flex items-center gap-3 rounded-full bg-card/60 px-5 py-2
+               ring-1 ring-border backdrop-blur"
+      >
+        <span class="text-brand font-semibold">&gt;&gt;_</span>
+        <span class="text-xs text-muted">System Online</span>
+      </div>
+
+      <!-- Terminal block -->
+      <div
+        class="mt-8 rounded-3xl bg-card/55 ring-1 ring-border backdrop-blur overflow-hidden
+               shadow-[0_50px_130px_-80px_rgba(0,0,0,0.95)]"
+      >
+        <div class="px-6 py-8 md:px-10 md:py-10 text-left">
+          <div class="space-y-4">
+            <!-- Line 1 -->
+            <div class="flex items-center gap-3">
+              <span class="text-brand font-semibold">&gt;</span>
+              <span class="text-lg font-semibold text-text">whoami</span>
+            </div>
+
+            <!-- Name -->
+            <div class="pl-7 text-base text-muted">
+              {brand}
+            </div>
+
+            <!-- Big role line with caret -->
+            <div class="pl-7 flex items-center gap-3">
+              <span
+                class="inline-block h-6 w-[2px] bg-brand/80 rounded-full animate-pulse"
+                aria-hidden="true"
+              ></span>
+
+              <h1 class="text-2xl md:text-3xl font-semibold tracking-tight text-text">
+                {role}
+              </h1>
+            </div>
+
+            <p class="pl-7 text-sm md:text-base text-muted leading-relaxed">
+              Mantenimiento, instalación y limpieza de PCs/Laptops
+              &middot; Seguridad básica para personas y pymes
+              &middot; Webs modernas con Astro + Tailwind.
+            </p>
+
+            <!-- Buttons -->
+            <div class="pl-7 pt-2 flex flex-wrap gap-3">
+              <a
+                href={ctaPrimary.href}
+                class="rounded-2xl bg-brand px-6 py-3 text-sm font-semibold text-white
+                       shadow-[0_18px_60px_-35px_rgba(0,0,0,0.95)]
+                       hover:bg-brand-strong transition"
+              >
+                {ctaPrimary.label}
+              </a>
+
+              <a
+                href={ctaSecondary.href}
+                class="rounded-2xl bg-transparent px-6 py-3 text-sm font-semibold text-text
+                       ring-1 ring-brand/50
+                       hover:bg-white/5 hover:ring-brand transition"
+              >
+                {ctaSecondary.label}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom accent line (thorn) -->
+        <div class="h-px w-full bg-thorn/60"></div>
+      </div>
+    </div>
+  </div>
+</section>

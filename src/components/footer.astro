@@ -1,0 +1,54 @@
+---
+const year = new Date().getFullYear();
+
+const brand = "vLegend";
+const tagline = "IT · Seguridad · Soporte técnico";
+---
+
+<footer class="relative mt-24">
+  <!-- top divider -->
+  <div class="h-px w-full bg-thorn/60"></div>
+
+  <div class="mx-auto max-w-7xl px-6 py-10 md:py-12">
+    <!-- main -->
+    <div class="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+      <!-- Brand -->
+      <div class="flex items-center gap-4">
+        <img
+          src="/img/logo.png"
+          alt="vLegend logo"
+          class="h-9 w-9 object-contain"
+          loading="lazy"
+        />
+
+        <div>
+          <div class="text-sm font-semibold text-text">{brand}</div>
+          <div class="text-xs text-muted">{tagline}</div>
+        </div>
+      </div>
+
+      <!-- Status / meta -->
+      <div
+        class="rounded-2xl bg-bg-900/60 ring-1 ring-border
+               px-5 py-3 text-xs text-muted backdrop-blur"
+      >
+        <span class="text-brand font-semibold">&gt;</span>
+        <span class="ml-2">Soporte técnico · Chile</span>
+      </div>
+    </div>
+
+    <!-- bottom -->
+    <div
+      class="mt-8 flex flex-col gap-2 border-t border-border pt-5
+             md:flex-row md:items-center md:justify-between"
+    >
+      <p class="text-xs text-muted">
+        © {year} {brand}
+      </p>
+
+      <p class="text-xs text-muted">
+        Diseñado y construido por {brand}
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,148 @@
+---
+// src/components/Projects.astro
+// Proyectos (demo) con look minimal/terminal, usando tus tokens @theme (Tailwind v4)
+
+const projects = [
+  {
+    title: "Portal de Servicios vLegend",
+    type: "Web / Astro + Tailwind",
+    status: "Demo",
+    summary:
+      "Landing minimal orientada a conversión con secciones de servicios, proceso y contacto. Optimizada para rendimiento y SEO base.",
+    highlights: ["UI sobria", "Responsive", "Deploy estático"],
+    tech: ["Astro", "Tailwind", "GitHub Pages"],
+    linkLabel: "Ver demo",
+    href: "#", // reemplaza luego
+  },
+  {
+    title: "Mantenimiento & Hardening PC (Checklist)",
+    type: "IT / Seguridad básica",
+    status: "Demo",
+    summary:
+      "Flujo de diagnóstico + optimización + endurecimiento básico (cuentas, actualizaciones, backups, MFA). Entrega con guía simple para el usuario.",
+    highlights: ["Plan claro", "Cambios medibles", "Documentación breve"],
+    tech: ["Windows", "Buenas prácticas", "Backups"],
+    linkLabel: "Ver detalles",
+    href: "#", // reemplaza luego
+  },
+];
+
+const ctaHref = "#contacto";
+---
+
+<section id="proyectos" class="reveal relative">
+  <div class="mx-auto max-w-7xl px-6 py-16 md:py-20">
+    <!-- Header -->
+    <div class="mx-auto max-w-3xl text-center">
+      <div
+        class="mx-auto inline-flex items-center gap-3 rounded-full bg-card/60 px-5 py-2
+               ring-1 ring-border backdrop-blur"
+      >
+        <span class="text-brand font-semibold">&gt;</span>
+        <span class="text-xs text-muted">projects --show</span>
+      </div>
+
+      <h2 class="mt-6 text-3xl md:text-4xl font-semibold tracking-tight text-text">
+        Proyectos
+      </h2>
+
+      <p class="mt-3 text-sm md:text-base text-muted leading-relaxed">
+        Ejemplos de cómo presento el trabajo. (Contenido demo por ahora)
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {projects.map((p) => (
+        <article
+          class="rounded-3xl bg-card/55 ring-1 ring-border backdrop-blur overflow-hidden
+                 shadow-[0_40px_120px_-80px_rgba(0,0,0,0.95)]"
+        >
+          <div class="p-6 md:p-7">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-brand font-semibold">&gt;</span>
+                  <h3 class="text-lg md:text-xl font-semibold text-text">
+                    {p.title}
+                  </h3>
+
+                  <span
+                    class="rounded-full bg-bg-900/60 px-3 py-1 text-[11px] text-muted ring-1 ring-border"
+                  >
+                    {p.status}
+                  </span>
+                </div>
+
+                <p class="mt-2 text-sm text-muted">
+                  {p.type}
+                </p>
+              </div>
+
+              <div class="shrink-0 rounded-2xl bg-bg-900/60 px-3 py-2 text-xs text-muted ring-1 ring-border">
+                case
+              </div>
+            </div>
+
+            <p class="mt-5 text-sm md:text-base text-muted leading-relaxed">
+              {p.summary}
+            </p>
+
+            <div class="mt-6 grid gap-4 md:grid-cols-2">
+              <div class="rounded-2xl bg-bg-900/60 ring-1 ring-border p-4">
+                <div class="text-xs text-muted">Highlights</div>
+                <ul class="mt-2 space-y-2">
+                  {p.highlights.map((h) => (
+                    <li class="flex items-start gap-3 text-sm text-muted">
+                      <span class="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-lg bg-card/70 ring-1 ring-border">
+                        <span class="h-2 w-2 rounded-full bg-brand"></span>
+                      </span>
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="rounded-2xl bg-bg-900/60 ring-1 ring-border p-4">
+                <div class="text-xs text-muted">Tech</div>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  {p.tech.map((t) => (
+                    <span class="rounded-2xl bg-card/60 px-3 py-2 text-[11px] text-muted ring-1 ring-border">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={p.href}
+                class="rounded-2xl bg-transparent px-5 py-3 text-sm font-semibold text-text
+                       ring-1 ring-brand/50 hover:bg-white/5 hover:ring-brand transition"
+              >
+                {p.linkLabel}
+              </a>
+
+              <a
+                href={ctaHref}
+                class="rounded-2xl bg-brand px-5 py-3 text-sm font-semibold text-white
+                       hover:bg-brand-strong transition"
+              >
+                Cotizar algo similar
+              </a>
+            </div>
+          </div>
+
+          <div class="h-px w-full bg-thorn/60"></div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mx-auto mt-10 max-w-3xl text-center">
+      <p class="text-xs text-muted">
+        Cuando tengas proyectos reales, reemplaza estos “demo” por casos con problema → solución → resultado.
+      </p>
+    </div>
+  </div>
+</section>

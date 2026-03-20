@@ -1,0 +1,44 @@
+---
+// src/components/BackgroundFX.astro
+// Global background: base + subtle grid + brand glow
+---
+
+<div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+  <!-- Base -->
+  <div class="absolute inset-0 bg-bg-950"></div>
+
+  <!-- Subtle grid -->
+  <div
+    class="absolute inset-0 opacity-[0.10]"
+    style="
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 50% 25%, black 0%, black 55%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 25%, black 0%, black 55%, transparent 80%);
+    "
+  ></div>
+
+  <!-- Brand glow -->
+  <div class="absolute inset-0">
+    <div
+      class="absolute left-1/2 top-[35%] h-[900px] w-[900px]
+             -translate-x-1/2 -translate-y-1/2 rounded-full
+             bg-brand/20 blur-3xl"
+    ></div>
+
+    <div
+      class="absolute left-1/2 top-[35%] h-[640px] w-[640px]
+             -translate-x-1/2 -translate-y-1/2 rounded-full
+             bg-brand-strong/10 blur-3xl"
+    ></div>
+  </div>
+
+  <!-- Soft vignette -->
+  <div
+    class="absolute inset-0"
+    style="box-shadow: inset 0 0 220px rgba(0,0,0,0.88);"
+  ></div>
+</div>
+

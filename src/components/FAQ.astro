@@ -1,0 +1,92 @@
+---
+// src/components/FAQ.astro
+const faqs = [
+  {
+    q: "¿Qué tipo de trabajos tomas?",
+    a: "Principalmente soporte IT y seguridad básica (personas y pymes). Si tu caso es más avanzado, te lo digo de inmediato y vemos alternativas."
+  },
+  {
+    q: "¿Ofreces soporte remoto?",
+    a: "Sí. Muchos problemas se pueden resolver remoto. Si es algo físico (limpieza/revisión), se coordina presencial."
+  },
+  {
+    q: "¿Cuánto cuesta?",
+    a: "Depende del caso. Primero hago un diagnóstico breve y te doy una cotización clara antes de avanzar."
+  },
+  {
+    q: "¿Cuánto demora?",
+    a: "Varía por complejidad. Te doy estimación al definir el alcance. Prioridad: que quede estable y bien hecho."
+  },
+  {
+    q: "¿También haces páginas web?",
+    a: "Solo en casos puntuales: web informativa/landing simple. Si necesitas algo más grande, prefiero ser honesto y no prometer de más."
+  },
+  {
+    q: "¿Cómo agendo?",
+    a: "Por contacto directo. Trabajo por agenda para asegurar tiempos y atención."
+  }
+];
+---
+
+<section id="faq" class="reveal relative">
+  <div class="mx-auto max-w-4xl px-6 py-16 md:py-20">
+    <div class="mx-auto max-w-3xl text-center">
+      <div
+        class="mx-auto inline-flex items-center gap-3 rounded-full bg-card/60 px-5 py-2
+               ring-1 ring-border backdrop-blur"
+      >
+        <span class="text-brand font-semibold">&gt;</span>
+        <span class="text-xs text-muted">faq --help</span>
+      </div>
+
+      <h2 class="mt-6 text-3xl md:text-4xl font-semibold tracking-tight text-text">
+        Preguntas frecuentes
+      </h2>
+
+      <p class="mt-3 text-sm md:text-base text-muted leading-relaxed">
+        Respuestas cortas para que sepas si te puedo ayudar y cómo trabajo.
+      </p>
+    </div>
+
+    <div class="mt-10 space-y-4">
+      {faqs.map((item) => (
+        <details
+          class="group rounded-2xl bg-card/50 ring-1 ring-border backdrop-blur
+                 px-6 py-4 transition hover:bg-card/70"
+        >
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-4">
+            <span class="text-sm md:text-base font-medium text-text">
+              {item.q}
+            </span>
+
+            <span
+              class="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-2xl
+                     bg-bg-900/60 ring-1 ring-border text-brand font-semibold
+                     transition group-open:rotate-45"
+              aria-hidden="true"
+            >
+              +
+            </span>
+          </summary>
+
+          <p class="mt-3 text-sm text-muted leading-relaxed">
+            {item.a}
+          </p>
+        </details>
+      ))}
+    </div>
+
+    <div class="mt-10 text-center">
+      <a
+        href="#contacto"
+        class="inline-flex items-center justify-center rounded-2xl bg-brand px-6 py-3
+               text-sm font-semibold text-white hover:bg-brand-strong transition"
+      >
+        Aclarar mi caso por mensaje
+      </a>
+      <p class="mt-3 text-xs text-muted">
+        Si prefieres, dime tu problema y te respondo con una recomendación concreta.
+      </p>
+    </div>
+  </div>
+</section>

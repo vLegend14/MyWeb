@@ -1,0 +1,22 @@
+---
+// src/components/ThornDivider.astro
+// Separador sutil estilo "espinas" (geométrico, sobrio).
+// Props opcionales: wide (boolean), class (string)
+const { wide = false, class: className = "" } = Astro.props;
+---
+
+<div class={`relative ${wide ? "mx-auto max-w-7xl" : "mx-auto max-w-4xl"} px-6 ${className}`}>
+  <div class="relative h-px bg-thorn/60">
+    <!-- spine tips -->
+    <span class="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-brand/70"></span>
+    <span class="absolute left-[18%] top-1/2 h-1.5 w-1.5 -translate-y-1/2 rotate-45 bg-thorn/80"></span>
+    <span class="absolute left-[82%] top-1/2 h-1.5 w-1.5 -translate-y-1/2 rotate-45 bg-thorn/80"></span>
+
+    <!-- faint gradient line -->
+    <span
+      class="pointer-events-none absolute inset-0 opacity-60"
+      style="background: linear-gradient(90deg, transparent, rgba(34,59,109,0.25), transparent);"
+      aria-hidden="true"
+    ></span>
+  </div>
+</div>

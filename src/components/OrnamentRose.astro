@@ -1,0 +1,37 @@
+---
+// src/components/OrnamentRose.astro
+// Ornamento (rosa) en esquina, ultra sutil.
+// Props:
+// - src: string (default: "/img/logo.png" o tu rose-mark)
+// - position: "tr" | "tl" | "br" | "bl"
+// - size: "sm" | "md" | "lg"
+// - opacity: number (0..1) recomendado 0.04–0.10
+
+const {
+  src = "/img/logo.png",
+  position = "tr",
+  size = "md",
+  opacity = 0.08,
+  class: className = "",
+} = Astro.props;
+
+const pos =
+  position === "tr" ? "-top-16 -right-16" :
+  position === "tl" ? "-top-16 -left-16" :
+  position === "br" ? "-bottom-16 -right-16" :
+  "-bottom-16 -left-16";
+
+const dim =
+  size === "sm" ? "w-44 md:w-56" :
+  size === "lg" ? "w-72 md:w-80" :
+  "w-56 md:w-72";
+---
+
+<img
+  src={src}
+  alt=""
+  aria-hidden="true"
+  class={`pointer-events-none select-none absolute ${pos} ${dim}
+          blur-[0.5px] ${className}`}
+  style={`opacity:${opacity};`}
+/>

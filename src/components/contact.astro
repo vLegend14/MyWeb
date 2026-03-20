@@ -1,0 +1,187 @@
+---
+// src/components/Contact.astro
+// Contacto (demo) con info falsa de ejemplo. Usa tokens @theme (Tailwind v4).
+
+import OrnamentRose from "./OrnamentRose.astro";
+
+const demo = {
+  email: "contacto@vlegend.dev",
+  whatsapp: "+56 9 1234 5678",
+  location: "San Felipe, Chile",
+  availability: "Lun–Vie · 10:00–19:00",
+};
+
+const services = [
+  "Soporte técnico PC / Laptop",
+  "Soporte y mantenimiento IT",
+  "Seguridad básica",
+  "Asesoría técnica",
+  "Web (casos específicos)",
+  "Otro / no estoy seguro",
+];
+---
+
+<section id="contacto" class="reveal relative">
+  <OrnamentRose position="bl" size="md" opacity={0.06} />
+
+  <div class="mx-auto max-w-7xl px-6 py-16 md:py-20">
+    <!-- Header -->
+    <div class="mx-auto max-w-3xl text-center">
+      <div
+        class="mx-auto inline-flex items-center gap-3 rounded-full bg-card/60 px-5 py-2 ring-1 ring-border backdrop-blur"
+      >
+        <span class="text-brand font-semibold">&gt;</span>
+        <span class="text-xs text-muted">contact --open</span>
+      </div>
+
+      <h2 class="mt-6 text-3xl md:text-4xl font-semibold tracking-tight text-text">
+        Contacto
+      </h2>
+
+      <p class="mt-3 text-sm md:text-base text-muted leading-relaxed">
+        Información de ejemplo por ahora. Después lo conectas a WhatsApp, correo real o
+        un form service.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <!-- Card info -->
+      <div
+        class="rounded-3xl bg-card/55 ring-1 ring-border backdrop-blur overflow-hidden shadow-[0_40px_120px_-80px_rgba(0,0,0,0.95)]"
+      >
+        <div class="p-6 md:p-8">
+          <h3 class="text-lg font-semibold text-text">Datos</h3>
+
+          <p class="mt-2 text-sm text-muted">
+            (Demo) Puedes reemplazar esto por links reales luego.
+          </p>
+
+          <div class="mt-6 space-y-3">
+            <div class="rounded-2xl bg-bg-900/60 ring-1 ring-border px-4 py-3">
+              <div class="text-xs text-muted">Email</div>
+              <div class="mt-1 text-sm font-semibold text-text">{demo.email}</div>
+            </div>
+
+            <div class="rounded-2xl bg-bg-900/60 ring-1 ring-border px-4 py-3">
+              <div class="text-xs text-muted">WhatsApp</div>
+              <div class="mt-1 text-sm font-semibold text-text">{demo.whatsapp}</div>
+            </div>
+
+            <div class="rounded-2xl bg-bg-900/60 ring-1 ring-border px-4 py-3">
+              <div class="text-xs text-muted">Ubicación</div>
+              <div class="mt-1 text-sm font-semibold text-text">{demo.location}</div>
+            </div>
+
+            <div class="rounded-2xl bg-bg-900/60 ring-1 ring-border px-4 py-3">
+              <div class="text-xs text-muted">Horario</div>
+              <div class="mt-1 text-sm font-semibold text-text">{demo.availability}</div>
+            </div>
+          </div>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <!-- Botones demo -->
+            <a
+              href="#"
+              class="rounded-2xl bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-strong transition"
+            >
+              WhatsApp (demo)
+            </a>
+
+            <a
+              href="#"
+              class="rounded-2xl bg-transparent px-6 py-3 text-sm font-semibold text-text ring-1 ring-brand/50 hover:bg-white/5 hover:ring-brand transition"
+            >
+              Enviar correo (demo)
+            </a>
+          </div>
+        </div>
+
+        <div class="h-px w-full bg-thorn/60"></div>
+      </div>
+
+      <!-- Card form demo -->
+      <div class="rounded-3xl bg-card/40 ring-1 ring-border backdrop-blur overflow-hidden">
+        <div class="p-6 md:p-8">
+          <h3 class="text-lg font-semibold text-text">Formulario</h3>
+
+          <p class="mt-2 text-sm text-muted">
+            (Demo) Visualmente funciona. Luego lo conectas a Formspree/Netlify/tu backend.
+          </p>
+
+          <form class="mt-6 space-y-4" onsubmit="return false">
+            <div>
+              <label class="block text-xs text-muted mb-2">Nombre</label>
+              <input
+                class="w-full rounded-2xl bg-bg-900/60 ring-1 ring-border px-4 py-3 text-sm text-text placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-brand/60"
+                placeholder="Tu nombre"
+                autocomplete="name"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs text-muted mb-2">Email</label>
+              <input
+                type="email"
+                class="w-full rounded-2xl bg-bg-900/60 ring-1 ring-border px-4 py-3 text-sm text-text placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-brand/60"
+                placeholder="tucorreo@ejemplo.com"
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="relative">
+              <select
+                name="service"
+                class="w-full appearance-none rounded-2xl bg-bg-900/60 ring-1 ring-border px-4 py-3 pr-11 text-sm text-text
+                      focus:outline-none focus:ring-2 focus:ring-brand/60
+                      hover:ring-brand/40 transition"
+              >
+                <option value="" selected>Selecciona un servicio</option>
+                {services.map((s) => (
+                  <option value={s}>{s}</option>
+                ))}
+              </select>
+
+              <!-- Flecha custom -->
+              <svg
+                class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </div>
+
+
+            <div>
+              <label class="block text-xs text-muted mb-2">Mensaje</label>
+              <textarea
+                rows={4}
+                class="w-full rounded-2xl bg-bg-900/60 ring-1 ring-border px-4 py-3 text-sm text-text placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-brand/60"
+                placeholder="Cuéntame qué necesitas..."
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full rounded-2xl bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-strong transition"
+            >
+              Enviar (demo)
+            </button>
+
+            <p class="text-xs text-muted">
+              Tip: cuando lo conectes, usa protección anti-spam (honeypot / captcha /
+              rate-limit).
+            </p>
+          </form>
+        </div>
+
+        <div class="h-px w-full bg-thorn/60"></div>
+      </div>
+    </div>
+  </div>
+</section>
