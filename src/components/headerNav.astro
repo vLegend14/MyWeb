@@ -1,4 +1,6 @@
 ---
+import { withBase } from "@/utiles/url";
+
 const links = [
   { href: "#servicios", label: "Servicios" },
   { href: "#proceso", label: "Proceso" },
@@ -21,7 +23,7 @@ const ctaHref = "#contacto";
       <a href="/" class="group inline-flex items-center gap-3">
         <!-- Logo SIN caja -->
         <img
-          src="/img/logo.png"
+          src={withBase("/img/logo.png")}
           alt="vLegend logo"
           class="h-9 w-9 object-contain"
           loading="eager"
